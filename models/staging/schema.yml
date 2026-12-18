@@ -1,0 +1,88 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: Standardized clinic customer master (1 row per customer_id).
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+      - name: segment
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['SMB', 'Mid-Market', 'Enterprise']
+      - name: region
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Midwest', 'Northeast', 'South', 'West']
+
+  - name: stg_subscriptions
+    description: Cleaned subscription plan periods (1 row per subscription_id).
+    columns:
+      - name: subscription_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - not_null
+      - name: plan_tier
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Starter', 'Growth', 'Enterprise']
+      - name: effective_start_date
+        data_tests:
+          - not_null
+
+  - name: stg_billing_events
+    description: Deduplicated billing events preserving negative credits and refunds (1 row per billing_event_id).
+    columns:
+      - name: billing_event_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - not_null
+      - name: event_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['subscription_fee', 'processing_fee', 'credit_memo', 'refund']
+      - name: net_amount
+        data_tests:
+          - not_null
+
+  - name: stg_usage_cogs
+    description: Monthly clinic payment volume and COGS by payment rail with explicit null hosting COGS handling (1 row per customer_id x usage_month x payment_rail).
+    columns:
+      - name: usage_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - not_null
+      - name: usage_month
+        data_tests:
+          - not_null
+      - name: payment_rail
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['ach', 'card_standard', 'card_amex']
+      - name: hosting_cogs_usd
+        data_tests:
+          - not_null
+      - name: total_cogs_usd
+        data_tests:
+          - not_null

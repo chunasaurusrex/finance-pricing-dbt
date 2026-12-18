@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    description: Raw HarborPractice tables generated deterministically by scripts/generate_data.py.
+    tables:
+      - name: raw_customers
+        description: One row per clinic customer with messy segment/region casing and whitespace.
+      - name: raw_subscriptions
+        description: One row per subscription plan period, including mid-month tier changes.
+      - name: raw_billing_events
+        description: Raw billing ledger containing invoice fees, credit memos, refunds, and duplicate webhook rows.
+      - name: raw_usage_cogs
+        description: Monthly payment volume and variable COGS per clinic and payment rail, with occasional null hosting COGS.
