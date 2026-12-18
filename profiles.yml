@@ -1,0 +1,8 @@
+harborpractice_finance:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: 'data/harborpractice.duckdb'
+      schema: main
+      threads: 4

@@ -1,0 +1,5 @@
+scenario_id,scenario_name,target_tier,list_price_change_pct,discount_cap_pct,volume_elasticity_pct,cogs_rate_change_bps
+baseline_q4,Q4 2026 Baseline (No Action),All,0.00,1.00,0.00,0
+cap_promo_discounts,Cap Promo Discounts at 15%,Enterprise,0.00,0.15,-0.03,0
+growth_tier_price_increase,Growth Tier +10% List Price,Growth,0.10,1.00,-0.04,0
+combined_price_plus_ach_shift,Combined Price + Discount Cap + ACH Shift,All,0.05,0.15,-0.04,-25

@@ -1,0 +1,45 @@
+name: 'harborpractice_finance'
+version: '0.8.0'
+config-version: 2
+
+profile: 'harborpractice_finance'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  harborpractice_finance:
+    staging:
+      +materialized: view
+    core:
+      +materialized: table
+    marts:
+      +materialized: table
+
+seeds:
+  harborpractice_finance:
+    seed_plan_targets:
+      +column_types:
+        billing_month: date
+        plan_tier: varchar
+        plan_customers: integer
+        plan_net_revenue: double
+        plan_total_cogs: double
+        plan_gross_profit: double
+    seed_pricing_scenarios:
+      +column_types:
+        scenario_id: varchar
+        scenario_name: varchar
+        target_tier: varchar
+        list_price_change_pct: double
+        discount_cap_pct: double
+        volume_elasticity_pct: double
+        cogs_rate_change_bps: integer
