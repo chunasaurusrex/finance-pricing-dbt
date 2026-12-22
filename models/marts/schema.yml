@@ -1,0 +1,58 @@
+version: 2
+
+models:
+  - name: mart_gross_profit_variance
+    description: Monthly Gross Profit variance bridge by plan tier comparing actuals vs. Plan and vs. Prior Period (1 row per billing_month x plan_tier).
+    columns:
+      - name: month_tier_key
+        data_tests:
+          - unique
+          - not_null
+      - name: billing_month
+        data_tests:
+          - not_null
+      - name: plan_tier
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Starter', 'Growth', 'Enterprise']
+      - name: actual_customers
+        data_tests:
+          - not_null
+      - name: plan_customers
+        data_tests:
+          - not_null
+      - name: actual_net_revenue
+        data_tests:
+          - not_null
+      - name: actual_total_cogs
+        data_tests:
+          - not_null
+      - name: actual_gross_profit
+        data_tests:
+          - not_null
+      - name: plan_net_revenue
+        data_tests:
+          - not_null
+      - name: plan_total_cogs
+        data_tests:
+          - not_null
+      - name: plan_gross_profit
+        data_tests:
+          - not_null
+      - name: total_gp_var
+        data_tests:
+          - not_null
+      - name: volume_var
+        data_tests:
+          - not_null
+      - name: mix_var
+        data_tests:
+          - not_null
+      - name: price_var
+        data_tests:
+          - not_null
+      - name: cogs_var
+        data_tests:
+          - not_null
