@@ -1,0 +1,91 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: Current clinic customer dimension with initial and latest subscription plan tiers (1 row per customer_id).
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+      - name: segment
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['SMB', 'Mid-Market', 'Enterprise']
+      - name: region
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Midwest', 'Northeast', 'South', 'West']
+      - name: initial_plan_tier
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Starter', 'Growth', 'Enterprise']
+      - name: latest_plan_tier
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Starter', 'Growth', 'Enterprise']
+
+  - name: fct_billing_events
+    description: Atomic billing ledger joined to dim_customers preserving negative credits and refunds (1 row per billing_event_id).
+    columns:
+      - name: billing_event_id
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: event_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['subscription_fee', 'processing_fee', 'credit_memo', 'refund']
+      - name: net_amount
+        data_tests:
+          - not_null
+
+  - name: fct_customer_monthly_pnl
+    description: Monthly clinic P&L combining pre-aggregated billing, pre-aggregated usage COGS, and month-end active plan tier (1 row per customer_id x billing_month).
+    columns:
+      - name: customer_month_key
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_id
+      - name: billing_month
+        data_tests:
+          - not_null
+      - name: plan_tier
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Starter', 'Growth', 'Enterprise']
+      - name: net_revenue
+        data_tests:
+          - not_null
+      - name: total_cogs
+        data_tests:
+          - not_null
+      - name: gross_profit
+        data_tests:
+          - not_null
