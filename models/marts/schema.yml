@@ -56,3 +56,63 @@ models:
       - name: cogs_var
         data_tests:
           - not_null
+
+  - name: mart_pricing_scenarios
+    description: Q4 2026 pricing, discount-cap, and ACH rail-shift scenario projections by plan tier (1 row per scenario_id x plan_tier).
+    columns:
+      - name: scenario_tier_key
+        data_tests:
+          - unique
+          - not_null
+      - name: scenario_id
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - baseline_q4
+                  - cap_promo_discounts
+                  - growth_tier_price_increase
+                  - combined_price_plus_ach_shift
+      - name: scenario_name
+        data_tests:
+          - not_null
+      - name: plan_tier
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Starter', 'Growth', 'Enterprise']
+      - name: baseline_customers
+        data_tests:
+          - not_null
+      - name: baseline_gross_revenue
+        data_tests:
+          - not_null
+      - name: baseline_discount_amount
+        data_tests:
+          - not_null
+      - name: baseline_net_revenue
+        data_tests:
+          - not_null
+      - name: baseline_total_cogs
+        data_tests:
+          - not_null
+      - name: baseline_gross_profit
+        data_tests:
+          - not_null
+      - name: projected_net_revenue
+        data_tests:
+          - not_null
+      - name: projected_cogs
+        data_tests:
+          - not_null
+      - name: projected_gross_profit
+        data_tests:
+          - not_null
+      - name: projected_gross_margin_pct
+        data_tests:
+          - not_null
+      - name: gp_delta_vs_baseline
+        data_tests:
+          - not_null
