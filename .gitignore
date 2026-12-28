@@ -8,6 +8,7 @@ __pycache__/
 target/
 dbt_packages/
 logs/
+.user.yml
 
 # Generated local warehouse & raw exports (reproduced via scripts/generate_data.py)
 data/*.duckdb
